@@ -545,7 +545,7 @@ public final class VObjectPropertyValues {
 	 * <pre class="brush:java">
 	 * String value = "one=two;THREE=four,five\\,six\\;seven";
 	 * Map&lt;LaciString, List&lt;String&gt;&gt; multimap = VObjectPropertyValues.parseMultimap(value);
-	 * Map&lt;LaciString, List&lt;String&gt;&gt; expected = new HashMap&lt;LaciString, List&lt;String&gt;&gt;();
+	 * Map&lt;LaciString, List&lt;String&gt;&gt; expected = new HashMap&lt;&gt;();
 	 * expected.put(new LaciString("ONE"), Arrays.asList("two"));
 	 * expected.put(new LaciString("THREE"), Arrays.asList("four", "five,six;seven"));
 	 * assertEquals(expected, multimap);
@@ -663,7 +663,7 @@ public final class VObjectPropertyValues {
 	 * </p>
 	 * 
 	 * <pre class="brush:java">
-	 * Map&lt;LaciString, List&lt;?&gt;&gt; input = new LinkedHashMap&lt;LaciString, List&lt;?&gt;&gt;();
+	 * Map&lt;LaciString, List&lt;?&gt;&gt; input = new LinkedHashMap&lt;&gt;();
 	 * input.put(new LaciString("one"), Arrays.asList("two"));
 	 * input.put(new LaciString("THREE"), Arrays.asList("four", "five,six;seven"));
 	 * 
