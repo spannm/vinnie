@@ -24,10 +24,10 @@
 
 package com.github.mangstadt.vinnie.io;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
@@ -37,7 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.github.mangstadt.vinnie.LaciToken;
 import com.github.mangstadt.vinnie.SyntaxStyle;
@@ -47,9 +47,9 @@ import com.github.mangstadt.vinnie.VObjectProperty;
 /**
  * @author Michael Angstadt
  */
-public class VObjectWriterTest {
+class VObjectWriterTest {
 	@Test
-	public void writeBeginComponent() throws Exception {
+	void writeBeginComponent() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -72,7 +72,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void writeEndComponent() throws Exception {
+	void writeEndComponent() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -95,7 +95,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void writeVersion() throws Exception {
+	void writeVersion() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -118,7 +118,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void write_VObjectProperty() throws Exception {
+	void write_VObjectProperty() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -143,7 +143,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void setCaretDecoding() throws Exception {
+	void setCaretDecoding() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -155,7 +155,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void setSyntaxStyle() throws Exception {
+	void setSyntaxStyle() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -169,7 +169,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void close_wrapped_writer() throws Exception {
+	void close_wrapped_writer() throws Exception {
 		Writer w = mock(Writer.class);
 		try (VObjectWriter writer = new VObjectWriter(w, SyntaxStyle.LEGACY)) {
 		}
@@ -178,7 +178,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void flush_wrapped_writer() throws Exception {
+	void flush_wrapped_writer() throws Exception {
 		Writer w = mock(Writer.class);
 		try (VObjectWriter writer = new VObjectWriter(w, SyntaxStyle.LEGACY)) {
 			writer.flush();
@@ -188,7 +188,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void group() throws Exception {
+	void group() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -212,7 +212,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void group_invalid_characters() throws Exception {
+	void group_invalid_characters() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -220,9 +220,9 @@ public class VObjectWriterTest {
 				for (char c : ".;:\n\r".toCharArray()) {
 					//@formatter:off
 					assertThrows(
-						"IllegalArgumentException expected when group name contains character " + ch(c) + " and style is " + style.name(),
 						IllegalArgumentException.class,
-						() -> writer.writeProperty(c + "", "PROP", parameters, "")
+						() -> writer.writeProperty(c + "", "PROP", parameters, ""),
+						() -> "IllegalArgumentException expected when group name contains character " + ch(c) + " and style is " + style.name()
 					);
 					//@formatter:on
 				}
@@ -240,7 +240,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void group_starts_with_whitespace() throws Exception {
+	void group_starts_with_whitespace() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -248,9 +248,9 @@ public class VObjectWriterTest {
 				for (char c : " \t".toCharArray()) {
 					//@formatter:off
 					assertThrows(
-						"IllegalArgumentException expected when group name starts with character " + ch(c) + " and style is " + style.name(),
 						IllegalArgumentException.class,
-						() -> writer.writeProperty(c + "", "PROP", parameters, "")
+						() -> writer.writeProperty(c + "", "PROP", parameters, ""),
+						() -> "IllegalArgumentException expected when group name starts with character " + ch(c) + " and style is " + style.name()
 					);
 					//@formatter:on
 				}
@@ -268,7 +268,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void property_name() throws Exception {
+	void property_name() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -277,14 +277,14 @@ public class VObjectWriterTest {
 
 				//@formatter:off
 				assertThrows(
-					"IllegalArgumentException expected when property name is empty and style is " + style.name(),
 					IllegalArgumentException.class,
-					() -> writer.writeProperty(null, "", parameters, "")
+					() -> writer.writeProperty(null, "", parameters, ""),
+					() -> "IllegalArgumentException expected when property name is empty and style is " + style.name()
 				);
 				assertThrows(
-					"NullPointerException expected when property name is null and style is " + style.name(),
 					NullPointerException.class,
-					() -> writer.writeProperty(null, null, parameters, "")
+					() -> writer.writeProperty(null, null, parameters, ""),
+					() -> "NullPointerException expected when property name is null and style is " + style.name()
 				);
 				//@formatter:on
 			}
@@ -301,7 +301,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void property_name_invalid_characters() throws Exception {
+	void property_name_invalid_characters() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -309,9 +309,9 @@ public class VObjectWriterTest {
 				for (char c : ".;:\n\r".toCharArray()) {
 					//@formatter:off
 					assertThrows(
-						"IllegalArgumentException expected when property name contains character " + ch(c) + " and style is " + style.name(),
 						IllegalArgumentException.class,
-						() -> writer.writeProperty(null, c + "", parameters, "")
+						() -> writer.writeProperty(null, c + "", parameters, ""),
+						() -> "IllegalArgumentException expected when property name contains character " + ch(c) + " and style is " + style.name()
 					);
 					//@formatter:on
 				}
@@ -329,7 +329,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void property_name_starts_with_whitespace() throws Exception {
+	void property_name_starts_with_whitespace() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -337,9 +337,9 @@ public class VObjectWriterTest {
 				for (char c : " \t".toCharArray()) {
 					//@formatter:off
 					assertThrows(
-						"IllegalArgumentException expected when property name starts with character " + ch(c) + " and style is " + style.name(),
 						IllegalArgumentException.class,
-						() -> writer.writeProperty(null, c + "", parameters, "")
+						() -> writer.writeProperty(null, c + "", parameters, ""),
+						() -> "IllegalArgumentException expected when property name starts with character " + ch(c) + " and style is " + style.name()
 					);
 					//@formatter:on
 
@@ -366,7 +366,7 @@ public class VObjectWriterTest {
 	 * manually.
 	 */
 	@Test
-	public void parameters_multivalued_empty_values() throws Exception {
+	void parameters_multivalued_empty_values() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			for (boolean caretEncoding : new boolean[] { false, true }) {
 				StringWriter sw = new StringWriter();
@@ -391,7 +391,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void parameters_multivalued() throws Exception {
+	void parameters_multivalued() throws Exception {
 		List<VObjectParameters> list = new ArrayList<>();
 
 		VObjectParameters parameters = new VObjectParameters();
@@ -459,7 +459,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void parameters_nameless() throws Exception {
+	void parameters_nameless() throws Exception {
 		List<VObjectParameters> list = new ArrayList<>();
 
 		VObjectParameters parameters = new VObjectParameters();
@@ -471,8 +471,8 @@ public class VObjectWriterTest {
 		parameters.put((String) null, "two");
 		list.add(parameters);
 
-		SyntaxStyle style = SyntaxStyle.LEGACY;
 		{
+			SyntaxStyle style = SyntaxStyle.LEGACY;
 			for (boolean caretEncoding : new boolean[] { false, true }) {
 				StringWriter sw = new StringWriter();
 				try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -494,8 +494,8 @@ public class VObjectWriterTest {
 			}
 		}
 
-		style = SyntaxStyle.MODERN;
 		{
+			SyntaxStyle style = SyntaxStyle.MODERN;
 			for (boolean caretEncoding : new boolean[] { false, true }) {
 				StringWriter sw = new StringWriter();
 				try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -503,9 +503,9 @@ public class VObjectWriterTest {
 					for (VObjectParameters p : list) {
 						//@formatter:off
 						assertThrows(
-							"IllegalArgumentException expected when property name contains nameless parameter and style is " + style.name(),
 							IllegalArgumentException.class,
-							() -> writer.writeProperty(null, "PROP", p, "")
+							() -> writer.writeProperty(null, "PROP", p, ""),
+							() -> "IllegalArgumentException expected when property name contains nameless parameter and style is " + style.name()
 						);
 						//@formatter:on
 					}
@@ -524,7 +524,7 @@ public class VObjectWriterTest {
 	}
 
 	@Test
-	public void parameters_invalid_characters_in_name() throws Exception {
+	void parameters_invalid_characters_in_name() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			for (boolean caretEncoding : new boolean[] { false, true }) {
 				StringWriter sw = new StringWriter();
@@ -536,9 +536,9 @@ public class VObjectWriterTest {
 
 						//@formatter:off
 						assertThrows(
-							"IllegalArgumentException expected when parameter name contains character " + ch(c) + " and style is " + style.name(),
 							IllegalArgumentException.class,
-							() -> writer.writeProperty(null, "PROP", parameters, "")
+							() -> writer.writeProperty(null, "PROP", parameters, ""),
+							() -> "IllegalArgumentException expected when parameter name contains character " + ch(c) + " and style is " + style.name()
 						);
 						//@formatter:on
 					}
@@ -560,9 +560,9 @@ public class VObjectWriterTest {
 	 * When there are invalid characters in a parameter value.
 	 */
 	@Test
-	public void parameters_invalid_characters_in_value() throws Exception {
-		SyntaxStyle style = SyntaxStyle.LEGACY;
+	void parameters_invalid_characters_in_value() throws Exception {
 		{
+			SyntaxStyle style = SyntaxStyle.LEGACY;
 			for (boolean caretEncoding : new boolean[] { false, true }) {
 				for (char c : ":\n\r".toCharArray()) {
 					StringWriter sw = new StringWriter();
@@ -574,9 +574,9 @@ public class VObjectWriterTest {
 
 						//@formatter:off
 						assertThrows(
-							"IllegalArgumentException expected when parameter value contains character " + ch(c) + " and caret encoding is " + caretEncoding + " and style is " + style.name(),
 							IllegalArgumentException.class,
-							() -> writer.writeProperty(null, "PROP", parameters, "")
+							() -> writer.writeProperty(null, "PROP", parameters, ""),
+							() -> "IllegalArgumentException expected when parameter value contains character " + ch(c) + " and caret encoding is " + caretEncoding + " and style is " + style.name()
 						);
 						//@formatter:on
 					}
@@ -593,10 +593,10 @@ public class VObjectWriterTest {
 			}
 		}
 
-		style = SyntaxStyle.MODERN;
 		{
-			boolean caretEncoding = false;
+			SyntaxStyle style = SyntaxStyle.MODERN;
 			{
+				boolean caretEncoding = false;
 				for (char c : "\"\n\r".toCharArray()) {
 					StringWriter sw = new StringWriter();
 					try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -607,9 +607,9 @@ public class VObjectWriterTest {
 
 						//@formatter:off
 						assertThrows(
-							"IllegalArgumentException expected when parameter value contains character " + ch(c) + " and caret encoding is " + caretEncoding + " and style is " + style.name(),
 							IllegalArgumentException.class,
-							() -> writer.writeProperty(null, "PROP", parameters, "")
+							() -> writer.writeProperty(null, "PROP", parameters, ""),
+							() -> "IllegalArgumentException expected when parameter value contains character " + ch(c) + " and caret encoding is " + caretEncoding + " and style is " + style.name()
 						);
 						//@formatter:on
 					}
@@ -625,10 +625,9 @@ public class VObjectWriterTest {
 				}
 			}
 
-			caretEncoding = true;
-			{
-				//no characters are disallowed
-			}
+			/*
+			 * No characters are disallowed when caretEncoding is "true"
+			 */
 		}
 	}
 
@@ -636,7 +635,7 @@ public class VObjectWriterTest {
 	 * When escapable characters exist in a parameter value.
 	 */
 	@Test
-	public void parameters_escape_special_characters_in_value() throws Exception {
+	void parameters_escape_special_characters_in_value() throws Exception {
 		//Legacy syntax:
 		//Replaces \ with \\
 		//Replaces ; with \;
@@ -730,7 +729,7 @@ public class VObjectWriterTest {
 	 * string.
 	 */
 	@Test
-	public void property_value_null() throws Exception {
+	void property_value_null() throws Exception {
 		for (SyntaxStyle style : SyntaxStyle.values()) {
 			StringWriter sw = new StringWriter();
 			try (VObjectWriter writer = new VObjectWriter(sw, style)) {
@@ -754,7 +753,7 @@ public class VObjectWriterTest {
 	 * modern syntax.
 	 */
 	@Test
-	public void property_value_with_newlines() throws Exception {
+	void property_value_with_newlines() throws Exception {
 		SyntaxStyle style = SyntaxStyle.LEGACY;
 		{
 			StringWriter sw = new StringWriter();
@@ -835,7 +834,7 @@ public class VObjectWriterTest {
 	 * encode the value in quoted-printable.
 	 */
 	@Test
-	public void property_value_quoted_printable() throws Exception {
+	void property_value_quoted_printable() throws Exception {
 		final String propValue = "value \u00e4\u00f6\u00fc\u00df";
 
 		for (SyntaxStyle style : SyntaxStyle.values()) {

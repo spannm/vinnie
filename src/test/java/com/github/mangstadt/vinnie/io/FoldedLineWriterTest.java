@@ -24,28 +24,28 @@
 
 package com.github.mangstadt.vinnie.io;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 import java.io.StringWriter;
 import java.io.Writer;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.github.mangstadt.vinnie.codec.QuotedPrintableCodec;
 
 /**
  * @author Michael Angstadt
  */
-public class FoldedLineWriterTest {
+class FoldedLineWriterTest {
 	/**
 	 * Asserts the writer's behavior without changing any settings.
 	 */
 	@Test
-	public void default_settings() throws Exception {
+	void default_settings() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw)) {
 			assertEquals(75, writer.getLineLength());
@@ -69,7 +69,7 @@ public class FoldedLineWriterTest {
 	 * The folding line length can be adjusted.
 	 */
 	@Test
-	public void line_length() throws Exception {
+	void line_length() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 10, " ")) {
 			writer.write("Lorem ipsum dolor sit amet");
@@ -93,7 +93,7 @@ public class FoldedLineWriterTest {
 	 * line length.
 	 */
 	@Test
-	public void line_length_reset_on_newline() throws Exception {
+	void line_length_reset_on_newline() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 10, " ")) {
 			writer.write("Lorem\r\nipsum dolor sit\ramet, consectetur\nadipiscing elit");
@@ -130,7 +130,7 @@ public class FoldedLineWriterTest {
 	 * </p>
 	 */
 	@Test
-	public void exceed_max_line_length_when_space_encountered() throws Exception {
+	void exceed_max_line_length_when_space_encountered() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 5, " ")) {
 			writer.write("Lorem ipsum dolor");
@@ -154,7 +154,7 @@ public class FoldedLineWriterTest {
 	 * with the space character at the end of the string.
 	 */
 	@Test
-	public void exceed_max_line_length_when_space_encountered_end_of_string() throws Exception {
+	void exceed_max_line_length_when_space_encountered_end_of_string() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 5, " ")) {
 			writer.write("Lorem ");
@@ -177,7 +177,7 @@ public class FoldedLineWriterTest {
 	 * @author ChatGPT
 	 */
 	@Test
-	public void exceed_max_line_length_when_space_encountered_second_last_char() throws Exception {
+	void exceed_max_line_length_when_space_encountered_second_last_char() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 5, " ")) {
 			writer.write("Lorem a");
@@ -198,7 +198,7 @@ public class FoldedLineWriterTest {
 	 * The folding whitespace string can be changed.
 	 */
 	@Test
-	public void indent() throws Exception {
+	void indent() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 75, "\t")) {
 			writer.write("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.");
@@ -227,7 +227,7 @@ public class FoldedLineWriterTest {
 	 * </ol>
 	 */
 	@Test
-	public void writeQuotedPrintable() throws Exception {
+	void writeQuotedPrintable() throws Exception {
 		String input = "test \n\u00e4\u00f6\u00fc\u00df\n testing";
 		QuotedPrintableCodec codec = new QuotedPrintableCodec("ISO-8859-1");
 		String encoded = codec.encode(input);
@@ -259,7 +259,7 @@ public class FoldedLineWriterTest {
 	 * character ends the string.
 	 */
 	@Test
-	public void quoted_printable_encoded_char_ends_the_string() throws Exception {
+	void quoted_printable_encoded_char_ends_the_string() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 6, " ")) {
 			writer.writeQuotedPrintable("test=0A");
@@ -276,7 +276,7 @@ public class FoldedLineWriterTest {
 	}
 
 	@Test
-	public void quoted_printable_encoded_char_not_split_between_lines() throws Exception {
+	void quoted_printable_encoded_char_not_split_between_lines() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 4, " ")) {
 			writer.writeQuotedPrintable("ab=41cd=42=43");
@@ -298,7 +298,7 @@ public class FoldedLineWriterTest {
 	 * Surrogate pairs should not be split across multiple lines.
 	 */
 	@Test
-	public void surrogate_pair() throws Exception {
+	void surrogate_pair() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 5, " ")) {
 			writer.write("test\uD83D\uDCF0test"); // should not be split
@@ -320,7 +320,7 @@ public class FoldedLineWriterTest {
 	 * end of the string.
 	 */
 	@Test
-	public void surrogate_pair_ends_the_string() throws Exception {
+	void surrogate_pair_ends_the_string() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 5, " ")) {
 			writer.write("test\uD83D\uDCF0"); // should not be split
@@ -340,7 +340,7 @@ public class FoldedLineWriterTest {
 	 * Makes sure the writer takes character array sub-ranges into account.
 	 */
 	@Test
-	public void write_sub_array() throws Exception {
+	void write_sub_array() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 10, " ")) {
 			writer.write("This line should be folded.", 5, 14);
@@ -358,7 +358,7 @@ public class FoldedLineWriterTest {
 	}
 
 	@Test
-	public void getLineLength() throws Exception {
+	void getLineLength() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 10, " ")) {
 			assertEquals(10, writer.getLineLength());
@@ -366,7 +366,7 @@ public class FoldedLineWriterTest {
 	}
 
 	@Test
-	public void getIndent() throws Exception {
+	void getIndent() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw, 75, "  ")) {
 			assertEquals("  ", writer.getIndent());
@@ -374,43 +374,43 @@ public class FoldedLineWriterTest {
 	}
 
 	@Test
-	public void lineLength_too_small() throws Exception {
+	void lineLength_too_small() throws Exception {
 		StringWriter sw = new StringWriter();
 		assertThrows(IllegalArgumentException.class, () -> new FoldedLineWriter(sw, 3, " "));
 	}
 
 	@Test
-	public void lineLength_shorter_than_indent_length() throws Exception {
+	void lineLength_shorter_than_indent_length() throws Exception {
 		StringWriter sw = new StringWriter();
 		assertThrows(IllegalArgumentException.class, () -> new FoldedLineWriter(sw, 4, " \t \t "));
 	}
 
 	@Test
-	public void lineLength_equal_to_indent_length() throws Exception {
+	void lineLength_equal_to_indent_length() throws Exception {
 		StringWriter sw = new StringWriter();
 		assertThrows(IllegalArgumentException.class, () -> new FoldedLineWriter(sw, 5, " \t \t "));
 	}
 
 	@Test
-	public void indent_null() throws Exception {
+	void indent_null() throws Exception {
 		StringWriter sw = new StringWriter();
 		assertThrows(NullPointerException.class, () -> new FoldedLineWriter(sw, 75, null));
 	}
 
 	@Test
-	public void indent_empty() throws Exception {
+	void indent_empty() throws Exception {
 		StringWriter sw = new StringWriter();
 		assertThrows(IllegalArgumentException.class, () -> new FoldedLineWriter(sw, 75, ""));
 	}
 
 	@Test
-	public void indent_invalid_characters() throws Exception {
+	void indent_invalid_characters() throws Exception {
 		StringWriter sw = new StringWriter();
 		assertThrows(IllegalArgumentException.class, () -> new FoldedLineWriter(sw, 75, "---"));
 	}
 
 	@Test
-	public void getWriter() throws Exception {
+	void getWriter() throws Exception {
 		StringWriter sw = new StringWriter();
 		try (FoldedLineWriter writer = new FoldedLineWriter(sw)) {
 			assertSame(sw, writer.getWriter());
@@ -418,7 +418,7 @@ public class FoldedLineWriterTest {
 	}
 
 	@Test
-	public void close_wrapped_writer() throws Exception {
+	void close_wrapped_writer() throws Exception {
 		Writer w = mock(Writer.class);
 		try (FoldedLineWriter writer = new FoldedLineWriter(w)) {
 		}
@@ -427,7 +427,7 @@ public class FoldedLineWriterTest {
 	}
 
 	@Test
-	public void flush_wrapped_writer() throws Exception {
+	void flush_wrapped_writer() throws Exception {
 		Writer w = mock(Writer.class);
 		try (FoldedLineWriter writer = new FoldedLineWriter(w)) {
 			writer.flush();

@@ -25,11 +25,11 @@
 package com.github.mangstadt.vinnie.io;
 
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertSame;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -38,7 +38,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import com.github.mangstadt.vinnie.LaciToken;
 import com.github.mangstadt.vinnie.io.VObjectPropertyValues.SemiStructuredValueBuilder;
@@ -49,11 +49,11 @@ import com.github.mangstadt.vinnie.io.VObjectPropertyValues.StructuredValueItera
 /**
  * @author Michael Angstadt
  */
-public class VObjectPropertyValuesTest {
+class VObjectPropertyValuesTest {
 	private final String NEWLINE = System.getProperty("line.separator");
 
 	@Test
-	public void unescape() {
+	void unescape() {
 		String actual = VObjectPropertyValues.unescape("\\\\ \\, \\; \\n\\N \\\\\\,");
 		String expected = "\\ , ; " + NEWLINE + NEWLINE + " \\,";
 		assertEquals(expected, actual);
@@ -64,7 +64,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void escape() {
+	void escape() {
 		String actual = VObjectPropertyValues.escape("One; Two, Three\\ Four\n Five\r\n Six\r");
 		String expected = "One\\; Two\\, Three\\\\ Four\n Five\r\n Six\r";
 		assertEquals(expected, actual);
@@ -75,7 +75,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void parseList() {
+	void parseList() {
 		List<String> actual = VObjectPropertyValues.parseList("one,,two\\,three;four");
 		List<String> expected = asList("one", "", "two,three;four");
 		assertEquals(expected, actual);
@@ -90,7 +90,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void writeList() {
+	void writeList() {
 		String actual = VObjectPropertyValues.writeList(Arrays.<Object> asList("one", null, "", 2, "three,four;five"));
 		String expected = "one,null,,2,three\\,four\\;five";
 		assertEquals(expected, actual);
@@ -101,7 +101,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void parseSemiStructured() {
+	void parseSemiStructured() {
 		List<String> actual = VObjectPropertyValues.parseSemiStructured("one;;two\\;three,four");
 		List<String> expected = asList("one", "", "two;three,four");
 		assertEquals(expected, actual);
@@ -120,7 +120,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void writeSemiStructured() {
+	void writeSemiStructured() {
 		String actual, expected;
 
 		for (boolean includeTrailingSemicolons : new boolean[] { false, true }) {
@@ -153,7 +153,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void writeSemiStructured_do_not_trim_trailing_escaped_semicolons() {
+	void writeSemiStructured_do_not_trim_trailing_escaped_semicolons() {
 		String actual, expected;
 
 		{
@@ -194,7 +194,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void parseStructured() {
+	void parseStructured() {
 		List<List<String>> actual = VObjectPropertyValues.parseStructured("one;two,,three;;four\\,five\\;six");
 		//@formatter:off
 		List<List<String>> expected = asList(
@@ -212,7 +212,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void writeStructured() {
+	void writeStructured() {
 		String actual, expected;
 
 		for (boolean includeTrailingSemicolons : new boolean[] { false, true }) {
@@ -254,7 +254,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void parseMultimap() {
+	void parseMultimap() {
 		Map<LaciToken, List<String>> actual = VObjectPropertyValues.parseMultimap("ONE=two;one=two;;ONE=two;THREE;FOUR=five,six\\,seven\\;eight;NINE=;TEN=eleven=twelve");
 		Map<LaciToken, List<String>> expected = new HashMap<>();
 		expected.put(new LaciToken("ONE"), Arrays.asList("two", "two", "two"));
@@ -269,7 +269,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void writeMultimap() {
+	void writeMultimap() {
 		Map<LaciToken, List<String>> input = new LinkedHashMap<>();
 		input.put(new LaciToken("A"), asList("one"));
 		input.put(new LaciToken("B"), asList("two", "three,four;five", null));
@@ -283,7 +283,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void writeMultimap_empty_value_first() {
+	void writeMultimap_empty_value_first() {
 		Map<LaciToken, List<String>> input = new LinkedHashMap<>();
 		input.put(new LaciToken("A"), Arrays.<String> asList());
 		input.put(new LaciToken("B"), asList("one"));
@@ -294,7 +294,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void SemiStructuredValueIterator() {
+	void SemiStructuredValueIterator() {
 		{
 			SemiStructuredValueIterator it = new SemiStructuredValueIterator("one;;two");
 
@@ -325,7 +325,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void SemiStructuredValueBuilder() {
+	void SemiStructuredValueBuilder() {
 		SemiStructuredValueBuilder builder = new SemiStructuredValueBuilder();
 		builder.append("one,two");
 		builder.append(null);
@@ -338,7 +338,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void StructuredValueIterator() {
+	void StructuredValueIterator() {
 		StructuredValueIterator it = new StructuredValueIterator("one;two;;;three,four");
 
 		assertTrue(it.hasNext());
@@ -362,7 +362,7 @@ public class VObjectPropertyValuesTest {
 	}
 
 	@Test
-	public void StructuredValueBuilder() {
+	void StructuredValueBuilder() {
 		StructuredValueBuilder builder = new StructuredValueBuilder();
 		builder.append("one");
 		builder.append(asList("two", "three"));

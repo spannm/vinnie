@@ -26,11 +26,11 @@ package com.github.mangstadt.vinnie;
 
 import static com.github.mangstadt.vinnie.TestUtils.assertEqualsAndHash;
 import static com.github.mangstadt.vinnie.TestUtils.assertEqualsMethodEssentials;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.charset.IllegalCharsetNameException;
 import java.nio.charset.UnsupportedCharsetException;
@@ -39,14 +39,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author Michael Angstadt
  */
-public class VObjectParametersTest {
+class VObjectParametersTest {
 	@Test
-	public void keys_case_insensitive() {
+	void keys_case_insensitive() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.put("name", "value1");
 		parameters.put("Name", "value2");
@@ -58,7 +58,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void multivalued_keys() {
+	void multivalued_keys() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.putAll("name", "value1", "value1", "value2");
 		parameters.putAll("name2");
@@ -69,7 +69,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void replace() {
+	void replace() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.put("name1", "value1");
 
@@ -83,7 +83,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void replaceAll() {
+	void replaceAll() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.put("name1", "value1");
 
@@ -103,7 +103,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void remove() {
+	void remove() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.put("name1", "value1");
 		parameters.put("name2", "value1");
@@ -121,7 +121,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void removeAll() {
+	void removeAll() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.putAll("name1", "value1", "value2");
 
@@ -133,7 +133,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void first() {
+	void first() {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.putAll("name", "value1", "value2");
 
@@ -146,7 +146,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void isQuotedPrintable() {
+	void isQuotedPrintable() {
 		VObjectParameters parameters = new VObjectParameters();
 		assertFalse(parameters.isQuotedPrintable());
 
@@ -179,7 +179,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void getCharset() {
+	void getCharset() {
 		VObjectParameters parameters = new VObjectParameters();
 		assertNull(parameters.getCharset());
 
@@ -196,7 +196,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void copy() {
+	void copy() {
 		VObjectParameters orig = new VObjectParameters();
 		orig.put("name", "value");
 		VObjectParameters copy = new VObjectParameters(orig);
@@ -207,7 +207,7 @@ public class VObjectParametersTest {
 	}
 
 	@Test
-	public void equals_and_hash() {
+	void equals_and_hash() {
 		VObjectParameters one = new VObjectParameters();
 		assertEqualsMethodEssentials(one);
 

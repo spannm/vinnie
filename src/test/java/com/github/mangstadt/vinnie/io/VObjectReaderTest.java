@@ -25,7 +25,8 @@
 package com.github.mangstadt.vinnie.io;
 
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -41,15 +42,16 @@ import java.nio.charset.Charset;
 import java.nio.charset.IllegalCharsetNameException;
 import java.nio.charset.UnsupportedCharsetException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
 
 import com.github.mangstadt.vinnie.DebugDataListener;
@@ -62,14 +64,14 @@ import com.github.mangstadt.vinnie.codec.QuotedPrintableCodec;
 /**
  * @author Michael Angstadt
  */
-public class VObjectReaderTest {
+class VObjectReaderTest {
 	private final String NEWLINE = System.getProperty("line.separator");
 
 	/**
 	 * Asserts that the component hierarchy is correctly parsed.
 	 */
 	@Test
-	public void structure() throws Exception {
+	void structure() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP1:value1\r\n" +
@@ -121,7 +123,7 @@ public class VObjectReaderTest {
 	 * found.
 	 */
 	@Test
-	public void structured_extra_end() throws Exception {
+	void structured_extra_end() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:COMP1\r\n" +
@@ -160,7 +162,7 @@ public class VObjectReaderTest {
 	 * Asserts what happens when BEGIN/END components are not nested correctly.
 	 */
 	@Test
-	public void structure_components_out_of_order() throws Exception {
+	void structure_components_out_of_order() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:COMP1\r\n" +
@@ -216,7 +218,7 @@ public class VObjectReaderTest {
 	 * When the stream ends, but the components haven't ended.
 	 */
 	@Test
-	public void structure_missing_end() throws Exception {
+	void structure_missing_end() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:COMP1\r\n" +
@@ -255,7 +257,7 @@ public class VObjectReaderTest {
 	 * When a BEGIN or END property value is empty.
 	 */
 	@Test
-	public void structure_no_component_name() throws Exception {
+	void structure_no_component_name() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:\r\n" +
@@ -295,7 +297,7 @@ public class VObjectReaderTest {
 	 * Asserts the case-sensitivity of the parts of a vobject.
 	 */
 	@Test
-	public void case_insensitivity() throws Exception {
+	void case_insensitivity() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:COMP1\r\n" +
@@ -340,7 +342,7 @@ public class VObjectReaderTest {
 	 * happens in practice.
 	 */
 	@Test
-	public void whitespace_around_component_names() throws Exception {
+	void whitespace_around_component_names() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:COMP1\r\n" +
@@ -379,7 +381,7 @@ public class VObjectReaderTest {
 	 * Incorrect newline sequences should be accepted.
 	 */
 	@Test
-	public void wrong_newlines() throws Exception {
+	void wrong_newlines() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP1:value1\r" +
@@ -413,7 +415,7 @@ public class VObjectReaderTest {
 	 * Empty lines should be ignored.
 	 */
 	@Test
-	public void empty_lines() throws Exception {
+	void empty_lines() throws Exception {
 		//@formatter:off
 		String string =
 		"\r\n" +
@@ -452,7 +454,7 @@ public class VObjectReaderTest {
 	 * beginning of a folded line.
 	 */
 	@Test
-	public void badly_folded_line() throws Exception {
+	void badly_folded_line() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;PARAM=one;PARA\r\n" +
@@ -485,7 +487,7 @@ public class VObjectReaderTest {
 	 * When the input stream ends before the property value is reached.
 	 */
 	@Test
-	public void property_cut_off() throws Exception {
+	void property_cut_off() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;PARAM=one;PARA";
@@ -515,7 +517,7 @@ public class VObjectReaderTest {
 	 * When the group and/or property names are empty.
 	 */
 	@Test
-	public void empty_group_and_property_names() throws Exception {
+	void empty_group_and_property_names() throws Exception {
 		//@formatter:off
 		String string =
 		":value\r\n" +
@@ -555,7 +557,7 @@ public class VObjectReaderTest {
 	 * property names, or parameter names.
 	 */
 	@Test
-	public void parameter_value_escape_sequences_in_other_places() throws Exception {
+	void parameter_value_escape_sequences_in_other_places() throws Exception {
 		//@formatter:off
 		String string =
 		"one\\\\two^^three.four\\\\five^^six;seven\\\\eight^^nine=ten:";
@@ -588,7 +590,7 @@ public class VObjectReaderTest {
 	 * When there are special characters in the group and property name.
 	 */
 	@Test
-	public void special_characters_in_group_and_name() throws Exception {
+	void special_characters_in_group_and_name() throws Exception {
 		//@formatter:off
 		String string =
 		"g=,\"roup.P.=,\"ROP:value";
@@ -618,7 +620,7 @@ public class VObjectReaderTest {
 	 * When a parameter name is empty.
 	 */
 	@Test
-	public void blank_parameter_name() throws Exception {
+	void blank_parameter_name() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;=value:value";
@@ -648,7 +650,7 @@ public class VObjectReaderTest {
 	 * When a parameter value doesn't have a name.
 	 */
 	@Test
-	public void no_parameter_name() throws Exception {
+	void no_parameter_name() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;HOME;WORK:value";
@@ -678,7 +680,7 @@ public class VObjectReaderTest {
 	 * When a parameter name has special characters.
 	 */
 	@Test
-	public void special_chars_in_parameter_name() throws Exception {
+	void special_chars_in_parameter_name() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;P,.\"ARAM=value:value";
@@ -710,7 +712,7 @@ public class VObjectReaderTest {
 	 * version.
 	 */
 	@Test
-	public void parameters_space_around_equals() throws Exception {
+	void parameters_space_around_equals() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;PARAM = value:value";
@@ -759,7 +761,7 @@ public class VObjectReaderTest {
 	 * Modern syntax has special syntax for defining multi-valued parameters.
 	 */
 	@Test
-	public void multi_valued_parameters() throws Exception {
+	void multi_valued_parameters() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;PARAM=value1,value2:value";
@@ -810,7 +812,7 @@ public class VObjectReaderTest {
 	 * value.
 	 */
 	@Test
-	public void parameter_values_in_double_quotes() throws Exception {
+	void parameter_values_in_double_quotes() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;PARAM=\"a;b:c,d\":value";
@@ -846,7 +848,7 @@ public class VObjectReaderTest {
 	 * Tests the various escaping mechanisms for parameter values.
 	 */
 	@Test
-	public void parameter_value_escaping() throws Exception {
+	void parameter_value_escaping() throws Exception {
 		SyntaxStyle style = SyntaxStyle.LEGACY;
 		{
 			//1: backslash that doesn't escape anything
@@ -932,7 +934,7 @@ public class VObjectReaderTest {
 	 * Asserts that it can unfold folded lines.
 	 */
 	@Test
-	public void folded_lines() throws Exception {
+	void folded_lines() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP:fo\r\n" +
@@ -1022,10 +1024,10 @@ public class VObjectReaderTest {
 		}
 	}
 
-	@Test(expected = NullPointerException.class)
-	public void setDefaultQuotedPrintableCharset_null() throws Exception {
+	@Test
+	void setDefaultQuotedPrintableCharset_null() throws Exception {
 		try (VObjectReader reader = reader("", SyntaxStyle.LEGACY)) {
-			reader.setDefaultQuotedPrintableCharset(null);
+			assertThrows(NullPointerException.class, () -> reader.setDefaultQuotedPrintableCharset(null));
 		}
 	}
 
@@ -1033,7 +1035,7 @@ public class VObjectReaderTest {
 	 * Tests quoted-printable encoding.
 	 */
 	@Test
-	public void quoted_printable() throws Exception {
+	void quoted_printable() throws Exception {
 		//@formatter:off
 		String string =
 		"PROP;QUOTED-PRINTABLE:one=0D=0Atwo\r\n" +
@@ -1103,7 +1105,7 @@ public class VObjectReaderTest {
 	 * set.
 	 */
 	@Test
-	public void quoted_printable_choose_default_encoding() throws Exception {
+	void quoted_printable_choose_default_encoding() throws Exception {
 		String decoded = "one=two";
 
 		//no default encoding set
@@ -1219,7 +1221,7 @@ public class VObjectReaderTest {
 	 * When a parameter value doesn't have a name.
 	 */
 	@Test
-	public void syntax_style_rules() throws Exception {
+	void syntax_style_rules() throws Exception {
 		//@formatter:off
 		String string =
 		"VERSION:1\r\n" +
@@ -1332,7 +1334,7 @@ public class VObjectReaderTest {
 	}
 
 	@Test
-	public void icalendar_rules() throws Exception {
+	void icalendar_rules() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:VCALENDAR\r\n" +
@@ -1413,7 +1415,7 @@ public class VObjectReaderTest {
 	}
 
 	@Test
-	public void vcard_rules() throws Exception {
+	void vcard_rules() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:VCARD\r\n" +
@@ -1508,7 +1510,7 @@ public class VObjectReaderTest {
 	}
 
 	@Test
-	public void pause_parsing() throws Exception {
+	void pause_parsing() throws Exception {
 		//@formatter:off
 		String string =
 		"BEGIN:COMP1\r\n" +
@@ -1600,17 +1602,17 @@ public class VObjectReaderTest {
 	 */
 	private static void assertContexts(VObjectDataListenerMock listener, Context... expected) {
 		List<Context> actual = listener.contexts;
-		assertEquals("Expected " + expected.length + " Context objects, found " + actual.size(), expected.length, actual.size());
+		assertEquals(expected.length, actual.size(), () -> "Expected " + expected.length + " Context objects, found " + actual.size());
 
-		List<Context> expectedList = Arrays.asList(expected);
-		for (int i = 0; i < expectedList.size(); i++) {
-			Context e = expectedList.get(i);
+		IntStream.range(0, actual.size()).forEach(i -> {
+			Context e = expected[i];
 			Context a = actual.get(i);
 
-			assertEquals("Context " + i + ": ", e.getParentComponents(), a.getParentComponents());
-			assertEquals("Context " + i + ": ", e.getUnfoldedLine(), a.getUnfoldedLine());
-			assertEquals("Context " + i + ": ", e.getLineNumber(), a.getLineNumber());
-		}
+			Supplier<String> message = () -> "Context " + i + ": ";
+			assertEquals(e.getParentComponents(), a.getParentComponents(), message);
+			assertEquals(e.getUnfoldedLine(), a.getUnfoldedLine(), message);
+			assertEquals(e.getLineNumber(), a.getLineNumber(), message);
+		});
 	}
 
 	/**

@@ -24,24 +24,25 @@
 
 package com.github.mangstadt.vinnie;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Locale;
 
-import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 /**
  * @author Michael Angstadt
  */
-public class LaciTokenTest {
-	@ClassRule
+class LaciTokenTest {
+	@RegisterExtension
 	public static final DefaultLocaleRule tzRule = new DefaultLocaleRule(new Locale("tr", "TR"));
 
 	@Test
-	public void toLowerCase() {
+	void toLowerCase() {
 		String string = "TITLE";
 		assertEquals("tıtle", string.toLowerCase());
 
@@ -50,7 +51,7 @@ public class LaciTokenTest {
 	}
 
 	@Test
-	public void toUpperCase() {
+	void toUpperCase() {
 		String string = "title";
 		assertEquals("TİTLE", string.toUpperCase());
 
@@ -59,7 +60,7 @@ public class LaciTokenTest {
 	}
 
 	@Test
-	public void equals_hashCode() {
+	void equals_hashCode() {
 		LaciToken a = new LaciToken("title");
 		LaciToken b = new LaciToken("TITLE");
 		assertEquals(a, b);
@@ -67,17 +68,17 @@ public class LaciTokenTest {
 	}
 
 	@Test
-	public void equalsIgnoreCase() {
+	void equalsIgnoreCase() {
 		assertTrue(new LaciToken("TITLE").equalsIgnoreCase("title"));
 	}
 
-	@Test(expected = NullPointerException.class)
-	public void nulls_not_allowed() {
-		new LaciToken(null);
+	@Test
+	void nulls_not_allowed() {
+		assertThrows(NullPointerException.class, () -> new LaciToken(null));
 	}
 
 	@Test
-	public void create() {
+	void create() {
 		assertNull(LaciToken.create(null));
 		assertEquals(new LaciToken("foo"), LaciToken.create("foo"));
 	}

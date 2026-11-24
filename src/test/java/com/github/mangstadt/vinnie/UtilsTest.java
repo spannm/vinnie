@@ -24,17 +24,17 @@
 
 package com.github.mangstadt.vinnie;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertSame;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author Michael Angstadt
  */
-public class UtilsTest {
+class UtilsTest {
 	@Test
-	public void ltrim() {
+	void ltrim() {
 		String actual, expected;
 
 		actual = Utils.ltrim("One two three");
@@ -55,7 +55,7 @@ public class UtilsTest {
 	}
 
 	@Test
-	public void rtrim() {
+	void rtrim() {
 		String actual, expected;
 
 		actual = Utils.rtrim("One two three");
@@ -76,7 +76,7 @@ public class UtilsTest {
 	}
 
 	@Test
-	public void escapeNewlines() {
+	void escapeNewlines() {
 		String input, actual, expected;
 
 		input = "no newlines";

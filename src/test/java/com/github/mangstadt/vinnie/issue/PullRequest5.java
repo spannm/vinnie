@@ -24,8 +24,8 @@
 
 package com.github.mangstadt.vinnie.issue;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -36,8 +36,8 @@ import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.Locale;
 
-import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import com.github.mangstadt.vinnie.DefaultLocaleRule;
 import com.github.mangstadt.vinnie.LaciToken;
@@ -56,11 +56,11 @@ import com.github.mangstadt.vinnie.io.VObjectWriter;
  * @see "https://github.com/mangstadt/vinnie/pull/5"
  */
 public class PullRequest5 {
-	@ClassRule
+	@RegisterExtension
 	public static final DefaultLocaleRule localeRule = new DefaultLocaleRule(new Locale("tr", "TR"));
 
 	@Test
-	public void component_names_with_i() throws Exception {
+	void component_names_with_i() throws Exception {
 		String input = "begin:x-item\r\nend:x-item\r\n";
 		VObjectDataListener listener = mock(VObjectDataListener.class);
 		try (VObjectReader reader = new VObjectReader(new StringReader(input), SyntaxRules.vcard())) {
@@ -72,7 +72,7 @@ public class PullRequest5 {
 	}
 
 	@Test
-	public void lowercase_encoding_parameter_is_encoded() throws Exception {
+	void lowercase_encoding_parameter_is_encoded() throws Exception {
 		VObjectParameters parameters = new VObjectParameters();
 		parameters.put("encoding", "QUOTED-PRINTABLE");
 		assertTrue(parameters.isQuotedPrintable());
@@ -88,7 +88,7 @@ public class PullRequest5 {
 	}
 
 	@Test
-	public void lowercase_encoding_parameter_is_decoded() throws Exception {
+	void lowercase_encoding_parameter_is_decoded() throws Exception {
 		String input = "NOTE;encoding=QUOTED-PRINTABLE;CHARSET=UTF-8:=C2=A1Hola, mundo!\r\n";
 		VObjectDataAdapter adapter = spy(new VObjectDataAdapter() {
 			@Override

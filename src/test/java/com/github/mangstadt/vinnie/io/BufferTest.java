@@ -24,24 +24,18 @@
 
 package com.github.mangstadt.vinnie.io;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * @author Michael Angstadt
  */
-public class BufferTest {
-	private Buffer buffer;
-
-	@Before
-	public void before() {
-		buffer = new Buffer();
-	}
-
+class BufferTest {
 	@Test
-	public void clear() {
+	void clear() {
+		Buffer buffer = new Buffer();
+		
 		assertEquals("", buffer.get());
 
 		buffer.append('a');
@@ -52,7 +46,9 @@ public class BufferTest {
 	}
 
 	@Test
-	public void getAndClear() {
+	void getAndClear() {
+		Buffer buffer = new Buffer();
+		
 		buffer.append('a');
 		assertEquals("a", buffer.getAndClear());
 		assertEquals("", buffer.get());
@@ -61,14 +57,18 @@ public class BufferTest {
 	}
 
 	@Test
-	public void append() {
+	void append() {
+		Buffer buffer = new Buffer();
+		
 		buffer.append('a');
 		buffer.append("bcd");
 		assertEquals("abcd", buffer.get());
 	}
 
 	@Test
-	public void chop() {
+	void chop() {
+		Buffer buffer = new Buffer();
+		
 		buffer.append('a').append('b').chop();
 		assertEquals("a", buffer.get());
 
@@ -82,7 +82,9 @@ public class BufferTest {
 	}
 
 	@Test
-	public void size() {
+	void size() {
+		Buffer buffer = new Buffer();
+		
 		assertEquals(0, buffer.size());
 
 		buffer.append('a');
